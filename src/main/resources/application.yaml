@@ -3,17 +3,12 @@ spring:
     name: transfer-engine
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/db_transferencias
-    username: user_transferencias
-    password: password_super_secreta
+    url: jdbc:h2:mem:transferengine
 
   jpa:
     show-sql: true
     hibernate:
-      ddl-auto: validate
+      ddl-auto: create-drop
     properties:
       hibernate:
         format_sql: true
-
-  flyway:
-    enabled: true

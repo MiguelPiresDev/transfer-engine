@@ -12,13 +12,14 @@ A REST API for managing bank-style accounts and transferring money between them,
 
 ## Tech stack
 
-| Area | Technology |
-|---|---|
-| Language | Java 21 |
-| Framework | Spring Boot (Web MVC, Data JPA, Validation) |
-| Build | Gradle (wrapper included) |
+| Area        | Technology |
+|-------------|---|
+| Language    | Java 21 |
+| Framework   | Spring Boot (Web MVC, Data JPA, Validation) |
+| Database    | H2 (in-memory) |
+| Build       | Gradle (wrapper included) |
 | Boilerplate | Lombok |
-| Tests | JUnit 5, Spring Boot Test |
+| Tests       | JUnit 5, Spring Boot Test |
 
 ## Architecture
 
