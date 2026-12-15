@@ -1,4 +1,4 @@
-package com.miguelpires.wallet.transferengine;
+package com.miguelpires.wallet;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

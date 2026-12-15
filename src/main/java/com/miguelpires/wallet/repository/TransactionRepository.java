@@ -12,9 +12,9 @@ import java.util.UUID;
 
 public interface TransactionRepository extends JpaRepository<Transaction, UUID> {
 
-    @Query("select t from Transaction t where t.sourceAccount = :id or t.targetAccount = :id order by t.timestamp desc")
+    @Query("select t from Transaction t where t.sourceAccount.id = :id or t.targetAccount.id = :id order by t.timestamp desc")
     List<Transaction> findAllTransactions(@Param("id") UUID id);
 
-    List<Transaction> findAllBySourceAccount_IdAndTimestampOrderByTimestampDesc (UUID sourceAccountId);
-    List<Transaction> findAllByTargetAccount_IdAndTimestampOrderByTimestampDesc(UUID targetAccountId);
+    List<Transaction> findAllBySourceAccount_IdOrderByTimestampDesc (UUID sourceAccountId);
+    List<Transaction> findAllByTargetAccount_IdOrderByTimestampDesc(UUID targetAccountId);
 }

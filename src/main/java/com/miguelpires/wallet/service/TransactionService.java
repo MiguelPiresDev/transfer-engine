@@ -59,7 +59,7 @@ public class TransactionService {
     public List<Transaction> getTransactionsSent(UUID id) {
         if (!accountRepository.existsById(id)) throw new IllegalArgumentException("Main account not found");
 
-        List<Transaction> allTransactions = transactionRepository.findAllBySourceAccount_IdAndTimestampOrderByTimestampDesc(id);
+        List<Transaction> allTransactions = transactionRepository.findAllBySourceAccount_IdOrderByTimestampDesc(id);
         return allTransactions;
     }
 
@@ -67,7 +67,7 @@ public class TransactionService {
     public List<Transaction> getTransactionReceived(UUID id) {
         if (!accountRepository.existsById(id)) throw new IllegalArgumentException("Main account not found");
         
-        List<Transaction> allTransactions = transactionRepository.findAllByTargetAccount_IdAndTimestampOrderByTimestampDesc(id);
+        List<Transaction> allTransactions = transactionRepository.findAllByTargetAccount_IdOrderByTimestampDesc(id);
         return allTransactions;
     }
 }

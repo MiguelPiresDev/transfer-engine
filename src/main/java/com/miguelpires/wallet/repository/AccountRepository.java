@@ -11,7 +11,6 @@ import java.util.UUID;
 
 public interface AccountRepository extends JpaRepository<Account, UUID> {
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("Select Account WHERE Account.balance < 100")
+    @Query("Select a from Account a WHERE a.balance < 100")
     List<Account> findAccountWithLowBalance();
 }
