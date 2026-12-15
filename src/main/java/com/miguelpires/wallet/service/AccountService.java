@@ -19,20 +19,15 @@ public class AccountService {
 
     @Transactional
     public Account createAccount(String holderName, BigDecimal initialAmount){
-        if (initialAmount.compareTo(new BigDecimal(100)) < 0)
-            throw new IllegalArgumentException("Inicial amount value not enough");
-
         Account account = new Account(holderName, initialAmount);
         accountRepository.save(account);
         return account;
     }
 
-    @Transactional
-    public Account getAccount(UUID id){
+     public Account getAccount(UUID id){
         Account account = accountRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Account not found") );
-
-        return  account;
+        return account;
     }
 
     @Transactional

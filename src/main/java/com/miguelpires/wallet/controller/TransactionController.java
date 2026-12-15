@@ -4,6 +4,7 @@ import com.miguelpires.wallet.dto.request.transaction.CreateTransactionRequest;
 import com.miguelpires.wallet.dto.response.transaction.GetTransactionsResponse;
 import com.miguelpires.wallet.entity.Transaction;
 import com.miguelpires.wallet.service.TransactionService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,7 @@ public class TransactionController {
     }
 
     @PostMapping
-    public ResponseEntity<Transaction> createTransaction(@RequestBody CreateTransactionRequest request){
+    public ResponseEntity<Transaction> createTransaction(@Valid @RequestBody CreateTransactionRequest request){
        Transaction transaction = transactionService.createTransaction(
                 request.sourceId(),
                 request.targetId(),

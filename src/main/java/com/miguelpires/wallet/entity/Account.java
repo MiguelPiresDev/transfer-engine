@@ -22,16 +22,20 @@ public class Account {
     @Column(name = "holder_name", nullable = false)
     private String holderName;
 
+    @Column(nullable = false)
     private BigDecimal balance;
 
     //Properties
 
     //contructor
     public Account(String name, BigDecimal bal){
-        if (name.isBlank() || name.isEmpty()){
-            throw new IllegalArgumentException("Invalid Name");
+        if (name.isBlank() || name == null) {
+            throw new IllegalArgumentException("Invalid name");
         }
         validateAmount(bal);
+        if (bal.compareTo(new BigDecimal("100")) < 0){
+            throw new IllegalArgumentException("Minimum initial balance is insufficient");
+        }
 
         this.holderName = name;
         this.balance = bal;
