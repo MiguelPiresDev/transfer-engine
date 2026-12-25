@@ -14,6 +14,10 @@ import java.util.UUID;
 @NoArgsConstructor
 public class Account {
 
+    //Constant
+    public static final BigDecimal MIN_INITIAL_BALANCE = new BigDecimal("100");
+
+
     //Attributes
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -29,11 +33,11 @@ public class Account {
 
     //contructor
     public Account(String name, BigDecimal bal){
-        if (name.isBlank() || name == null) {
+        if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Invalid name");
         }
         validateAmount(bal);
-        if (bal.compareTo(new BigDecimal("100")) < 0){
+        if (bal.compareTo(MIN_INITIAL_BALANCE) < 0){
             throw new IllegalArgumentException("Minimum initial balance is insufficient");
         }
 

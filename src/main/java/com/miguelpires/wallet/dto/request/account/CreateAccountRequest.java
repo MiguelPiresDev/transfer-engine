@@ -7,8 +7,9 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-public record CreateAccountRequest(@NotBlank(message = "Name required") String holderName,
-                                   @DecimalMin(value = "100", message = "Inicial Balanced must be at least 100")
-                                   BigDecimal initialBalance){}
+public record CreateAccountRequest( @NotBlank(message = "Name required") String holderName,
+                                    @NotNull(message = "Initial balance required")
+                                    @Positive(message = "Initial balance must be positive")
+                                    BigDecimal initialBalance){}
 
 
