@@ -3,15 +3,12 @@ package com.miguelpires.wallet.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Optional;
 import java.util.UUID;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor
 public class Transaction {
     //Attributes
@@ -34,8 +31,6 @@ public class Transaction {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "target_account_id", nullable = false)
     private Account targetAccount;
-
-    //Properties
 
     //Constructor
     public Transaction(Account sourceAccount, Account targetAccount, BigDecimal amount, String descrip) {

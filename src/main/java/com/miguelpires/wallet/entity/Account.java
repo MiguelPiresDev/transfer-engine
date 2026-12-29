@@ -3,8 +3,6 @@ package com.miguelpires.wallet.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -38,7 +36,7 @@ public class Account {
         }
         validateAmount(bal);
         if (bal.compareTo(MIN_INITIAL_BALANCE) < 0){
-            throw new IllegalArgumentException("Minimum initial balance is insufficient");
+            throw new IllegalArgumentException("Minimum initial balance is " + MIN_INITIAL_BALANCE);
         }
 
         this.holderName = name;
