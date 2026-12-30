@@ -29,6 +29,9 @@ public class TransactionService {
     @Transactional
     public Transaction createTransaction(UUID sourceID, UUID targetID, BigDecimal amount, String description){
 
+        if(sourceID.equals(targetID))
+            throw new IllegalArgumentException("Source and target accounts must be different");
+        
         Account sourceAccount = accountRepository.findById(sourceID)
                .orElseThrow( () -> new IllegalArgumentException("Main account not found"));
 
